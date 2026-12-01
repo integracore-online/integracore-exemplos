@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua Empresa | Painel de atendimento de exemplo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/dash.css">
+</head>
+<body class="viz-root" data-nome-padrao="Sua Empresa">
+<div class="dash">
+<header class="cabeca">
+<div><h1 data-nome>Sua Empresa</h1><p class="qual">Painel de atendimento, <span data-periodo-texto>últimos 30 dias</span></p></div>
+<div><div class="periodo" role="group" aria-label="Período"><button type="button" data-dias="7" aria-pressed="false">7 dias</button><button type="button" data-dias="30" aria-pressed="true">30 dias</button><button type="button" data-dias="90" aria-pressed="false">90 dias</button></div><p class="atualizado" id="atualizado"></p></div>
+</header>
+<section class="tiles" id="tiles" aria-label="Resumo"></section>
+<div class="grade">
+<section class="cartao inteiro"><h2 id="t-linha"></h2><p class="nota">Conversas iniciadas no WhatsApp por dia.</p><div class="grafico" id="linha"></div><details class="dados"><summary>Ver os números</summary><table class="tabela" id="linha-dados"></table></details></section>
+<section class="cartao metade"><h2>Funil do período</h2><p class="nota">Quantas conversas avançam em cada etapa.</p><div class="grafico" id="barras"></div></section>
+<section class="cartao metade"><h2>De onde vêm os contatos</h2><p class="nota">Origem informada pelo cliente na conversa.</p><table class="tabela" id="tabela"></table></section>
+</div>
+<p class="rodape-dash">Dashboard de exemplo feito pela <a href="https://integracore.online">Integracore</a>. Os números são fictícios: no projeto real eles vêm do seu sistema, da sua planilha ou do WhatsApp e se atualizam sozinhos.</p>
+</div>
+<script>window.DASH = {
+  semente: 37,
+  serie: { titulo: 'Conversas no WhatsApp por dia', fmt: 'int', inteiro: true, base: 38, semana: [0.45, 1.1, 1.05, 1, 1, 0.95, 0.7], ruido: 0.22, tendencia: 0.003 },
+  tiles: [
+    { rotulo: 'Conversas', fmt: 'int', calc: function (c) { return { valor: c.soma, anterior: c.somaPrev }; } },
+    { rotulo: 'Tempo de resposta', fmt: 'txt', calc: function (c) { return { valor: '8 segundos', nota: 'Atendimento automático 24 horas' }; } },
+    { rotulo: 'Leads qualificados', fmt: 'int', calc: function (c) { return { valor: c.soma * 0.34, anterior: c.somaPrev * 0.31 }; } },
+    { rotulo: 'Vendas fechadas', fmt: 'int', calc: function (c) { return { valor: c.soma * 0.07, anterior: c.somaPrev * 0.06 }; } }
+  ],
+  barras: { titulo: 'Funil do período', fmt: 'int', itens: function (c) { return [['Conversas', c.soma], ['Qualificados', c.soma * 0.34, '34% das conversas'], ['Orçamento enviado', c.soma * 0.18, '18% das conversas'], ['Fechados', c.soma * 0.07, '7% das conversas']]; } },
+  tabela: { colunas: [{ nome: 'Origem' }, { nome: 'Conversas', num: true, fmt: 'int' }, { nome: 'Fechados', num: true, fmt: 'int' }],
+    linhas: function (c) { return [['Instagram', c.soma * 0.41, c.soma * 0.41 * 0.06], ['Google', c.soma * 0.27, c.soma * 0.27 * 0.09], ['Indicação', c.soma * 0.18, c.soma * 0.18 * 0.11], ['Anúncio', c.soma * 0.14, c.soma * 0.14 * 0.04]]; } }
+};
+document.getElementById('t-linha').textContent = window.DASH.serie.titulo;</script>
+<script src="../../assets/dash.js"></script>
+</body>
+</html>

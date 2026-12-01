@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua Empresa | Painel da agenda de exemplo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/dash.css">
+</head>
+<body class="viz-root" data-nome-padrao="Sua Empresa">
+<div class="dash">
+<header class="cabeca">
+<div><h1 data-nome>Sua Empresa</h1><p class="qual">Painel da agenda, <span data-periodo-texto>últimos 30 dias</span></p></div>
+<div><div class="periodo" role="group" aria-label="Período"><button type="button" data-dias="7" aria-pressed="false">7 dias</button><button type="button" data-dias="30" aria-pressed="true">30 dias</button><button type="button" data-dias="90" aria-pressed="false">90 dias</button></div><p class="atualizado" id="atualizado"></p></div>
+</header>
+<section class="tiles" id="tiles" aria-label="Resumo"></section>
+<div class="grade">
+<section class="cartao inteiro"><h2 id="t-linha"></h2><p class="nota">Atendimentos marcados por dia.</p><div class="grafico" id="linha"></div><details class="dados"><summary>Ver os números</summary><table class="tabela" id="linha-dados"></table></details></section>
+<section class="cartao metade"><h2>Ocupação por dia da semana</h2><p class="nota">Horários preenchidos sobre os disponíveis.</p><div class="grafico" id="barras"></div></section>
+<section class="cartao metade"><h2>Próximos horários</h2><p class="nota">Marcados pelo atendimento automático.</p><table class="tabela" id="tabela"></table></section>
+</div>
+<p class="rodape-dash">Dashboard de exemplo feito pela <a href="https://integracore.online">Integracore</a>. Os números são fictícios: no projeto real eles vêm do seu sistema, da sua planilha ou do WhatsApp e se atualizam sozinhos.</p>
+</div>
+<script>window.DASH = {
+  semente: 23,
+  serie: { titulo: 'Agendamentos por dia', fmt: 'int', inteiro: true, base: 22, semana: [0.25, 0.75, 0.95, 1, 1.05, 1.3, 1.45], ruido: 0.2, tendencia: 0.002 },
+  tiles: [
+    { rotulo: 'Agendamentos', fmt: 'int', calc: function (c) { return { valor: c.soma, anterior: c.somaPrev }; } },
+    { rotulo: 'Ocupação da agenda', fmt: 'pct', calc: function (c) { return { valor: Math.min(0.97, c.media / 32), anterior: Math.min(0.97, c.somaPrev / c.n / 32) }; } },
+    { rotulo: 'Faltas', fmt: 'pct', calc: function (c) { return { valor: 0.043, nota: 'Lembrete no WhatsApp 1 dia antes' }; } },
+    { rotulo: 'Faturamento', fmt: 'brl', calc: function (c) { return { valor: c.soma * 52, anterior: c.somaPrev * 52 }; } }
+  ],
+  barras: { titulo: 'Ocupação por dia da semana', fmt: 'pct', itens: function (c) { var s = [0.25, 0.75, 0.95, 1, 1.05, 1.3, 1.45], n = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado']; return [1, 2, 3, 4, 5, 6, 0].map(function (i) { return [n[i], Math.min(0.98, s[i] * 22 / 32)]; }); } },
+  tabela: { colunas: [{ nome: 'Quando' }, { nome: 'Cliente' }, { nome: 'Serviço' }],
+    linhas: function (c) { return [['Amanhã, 9:00', 'Rafael S.', 'Corte'], ['Amanhã, 10:30', 'Marcos P.', 'Corte e barba'], ['Amanhã, 14:00', 'Juliana R.', 'Avaliação'], ['Amanhã, 16:30', 'Pedro H.', 'Barba'], ['Depois de amanhã, 9:30', 'Ana C.', 'Retorno']]; } }
+};
+document.getElementById('t-linha').textContent = window.DASH.serie.titulo;</script>
+<script src="../../assets/dash.js"></script>
+</body>
+</html>

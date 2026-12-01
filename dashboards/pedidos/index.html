@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua Empresa | Painel de pedidos de exemplo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/dash.css">
+</head>
+<body class="viz-root" data-nome-padrao="Sua Empresa">
+<div class="dash">
+<header class="cabeca">
+<div><h1 data-nome>Sua Empresa</h1><p class="qual">Painel de pedidos, <span data-periodo-texto>últimos 30 dias</span></p></div>
+<div><div class="periodo" role="group" aria-label="Período"><button type="button" data-dias="7" aria-pressed="false">7 dias</button><button type="button" data-dias="30" aria-pressed="true">30 dias</button><button type="button" data-dias="90" aria-pressed="false">90 dias</button></div><p class="atualizado" id="atualizado"></p></div>
+</header>
+<section class="tiles" id="tiles" aria-label="Resumo"></section>
+<div class="grade">
+<section class="cartao inteiro"><h2 id="t-linha"></h2><p class="nota">Pedidos recebidos por dia, balcão e delivery.</p><div class="grafico" id="linha"></div><details class="dados"><summary>Ver os números</summary><table class="tabela" id="linha-dados"></table></details></section>
+<section class="cartao metade"><h2>Pedidos por horário</h2><p class="nota">Média por dia, mostra o horário de pico.</p><div class="grafico" id="barras"></div></section>
+<section class="cartao metade"><h2>Mais pedidos</h2><p class="nota">Itens com mais pedidos no período.</p><table class="tabela" id="tabela"></table></section>
+</div>
+<p class="rodape-dash">Dashboard de exemplo feito pela <a href="https://integracore.online">Integracore</a>. Os números são fictícios: no projeto real eles vêm do seu sistema, da sua planilha ou do WhatsApp e se atualizam sozinhos.</p>
+</div>
+<script>window.DASH = {
+  semente: 53,
+  serie: { titulo: 'Pedidos por dia', fmt: 'int', inteiro: true, base: 64, semana: [1.25, 0.5, 0.7, 0.85, 0.95, 1.2, 1.45], ruido: 0.16, tendencia: 0.002 },
+  tiles: [
+    { rotulo: 'Pedidos', fmt: 'int', calc: function (c) { return { valor: c.soma, anterior: c.somaPrev }; } },
+    { rotulo: 'Faturamento', fmt: 'brl', calc: function (c) { return { valor: c.soma * 47.3, anterior: c.somaPrev * 46.1 }; } },
+    { rotulo: 'Ticket médio', fmt: 'brl2', calc: function (c) { return { valor: 47.3, anterior: 46.1 }; } },
+    { rotulo: 'Tempo de entrega', fmt: 'txt', calc: function (c) { return { valor: '38 min', nota: 'Média do período' }; } }
+  ],
+  barras: { titulo: 'Pedidos por horário', fmt: 'int', itens: function (c) { var m = c.media; return [['18h', m * 0.08], ['19h', m * 0.19], ['20h', m * 0.27], ['21h', m * 0.22], ['22h', m * 0.15], ['23h', m * 0.09]]; } },
+  tabela: { colunas: [{ nome: 'Item' }, { nome: 'Pedidos', num: true, fmt: 'int' }, { nome: 'Receita', num: true, fmt: 'brl' }],
+    linhas: function (c) { return [['Smash Clássico', c.soma * 0.31, c.soma * 0.31 * 24.9], ['Duplo Bacon', c.soma * 0.22, c.soma * 0.22 * 32.9], ['Combo família', c.soma * 0.12, c.soma * 0.12 * 89.9], ['Fritas G', c.soma * 0.28, c.soma * 0.28 * 16.9], ['Milkshake', c.soma * 0.14, c.soma * 0.14 * 16.9]]; } }
+};
+document.getElementById('t-linha').textContent = window.DASH.serie.titulo;</script>
+<script src="../../assets/dash.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua Empresa | Painel de estoque de exemplo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/dash.css">
+</head>
+<body class="viz-root" data-nome-padrao="Sua Empresa">
+<div class="dash">
+<header class="cabeca">
+<div><h1 data-nome>Sua Empresa</h1><p class="qual">Painel de estoque, <span data-periodo-texto>últimos 30 dias</span></p></div>
+<div><div class="periodo" role="group" aria-label="Período"><button type="button" data-dias="7" aria-pressed="false">7 dias</button><button type="button" data-dias="30" aria-pressed="true">30 dias</button><button type="button" data-dias="90" aria-pressed="false">90 dias</button></div><p class="atualizado" id="atualizado"></p></div>
+</header>
+<section class="tiles" id="tiles" aria-label="Resumo"></section>
+<div class="grade">
+<section class="cartao inteiro"><h2 id="t-linha"></h2><p class="nota">Vendas por dia, que puxam o estoque.</p><div class="grafico" id="linha"></div><details class="dados"><summary>Ver os números</summary><table class="tabela" id="linha-dados"></table></details></section>
+<section class="cartao metade"><h2>Dias de estoque por categoria</h2><p class="nota">Quanto tempo o estoque atual dura no ritmo de venda.</p><div class="grafico" id="barras"></div></section>
+<section class="cartao metade"><h2>Repor esta semana</h2><p class="nota">Itens no mínimo ou zerados.</p><table class="tabela" id="tabela"></table></section>
+</div>
+<p class="rodape-dash">Dashboard de exemplo feito pela <a href="https://integracore.online">Integracore</a>. Os números são fictícios: no projeto real eles vêm do seu sistema, da sua planilha ou do WhatsApp e se atualizam sozinhos.</p>
+</div>
+<script>window.DASH = {
+  semente: 71,
+  serie: { titulo: 'Vendas por dia', fmt: 'brl', base: 5200, semana: [0.2, 1.1, 1.05, 1, 1, 1.15, 0.8], ruido: 0.2, tendencia: 0.0015 },
+  tiles: [
+    { rotulo: 'Valor em estoque', fmt: 'brl', calc: function (c) { return { valor: 184300, nota: 'Custo das mercadorias hoje' }; } },
+    { rotulo: 'Itens no mínimo', fmt: 'int', calc: function (c) { return { valor: 6, nota: '2 zerados' }; } },
+    { rotulo: 'Cobertura média', fmt: 'dias', calc: function (c) { return { valor: 34, nota: 'Dias até acabar no ritmo atual' }; } },
+    { rotulo: 'Vendas', fmt: 'brl', calc: function (c) { return { valor: c.soma, anterior: c.somaPrev }; } }
+  ],
+  barras: { titulo: 'Dias de estoque por categoria', fmt: 'dias', itens: function (c) { return [['Ferragens', 73], ['Elétrica', 61], ['Hidráulica', 52], ['Porcelanato', 46], ['Tintas', 38], ['Cimento e argamassa', 9]]; } },
+  tabela: { colunas: [{ nome: 'Item' }, { nome: 'Em estoque', num: true, fmt: 'int' }, { nome: 'Mínimo', num: true, fmt: 'int' }, { nome: 'Situação' }],
+    linhas: function (c) { return [['Cimento CP-II 50 kg', 0, 40, { status: 'critico', texto: 'Zerado' }], ['Argamassa AC-II 20 kg', 0, 30, { status: 'critico', texto: 'Zerado' }], ['Rejunte 1 kg', 12, 25, { status: 'alerta', texto: 'Abaixo do mínimo' }], ['Fio 2,5 mm 100 m', 4, 8, { status: 'alerta', texto: 'Abaixo do mínimo' }], ['Tinta acrílica 18 L', 6, 10, { status: 'alerta', texto: 'Abaixo do mínimo' }]]; } }
+};
+document.getElementById('t-linha').textContent = window.DASH.serie.titulo;</script>
+<script src="../../assets/dash.js"></script>
+</body>
+</html>

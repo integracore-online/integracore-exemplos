@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplos da Integracore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}*{margin:0}
+body{font:400 16px/1.5 'Instrument Sans',system-ui,sans-serif;color:#15202B;background:#F4F6F8}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em}
+.sub{color:#4A5866;margin-top:8px;max-width:60ch}
+label{display:block;font-weight:600;margin:32px 0 8px}
+input{width:min(100%,420px);font:inherit;padding:12px 14px;border:1.5px solid #B9C4CF;border-radius:10px;background:#fff}
+input:focus-visible,a:focus-visible{outline:3px solid #2F4FCF;outline-offset:2px}
+h2{font-size:22px;margin:40px 0 12px}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;background:#fff;border:1px solid #DDE3E9;border-radius:10px;text-decoration:none;color:inherit;height:100%}
+a:hover{border-color:#2F4FCF}
+a span{color:#4A5866;font-size:14px}
+footer{color:#4A5866;font-size:14px;margin-top:48px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Sites e dashboards de exemplo</h1>
+<p class="sub">Modelos prontos por ramo. Escreva o nome da empresa e todos os links abaixo abrem com ele.</p>
+<label for="nome">Nome da empresa</label>
+<input id="nome" type="text" placeholder="Ex.: Barbearia do Zé" autocomplete="off">
+<h2>Sites</h2>
+<ul><li><a data-base="sites/papelaria/" href="sites/papelaria/"><strong>Papelaria</strong><span>Papelaria Estrela</span></a></li><li><a data-base="sites/hamburgueria/" href="sites/hamburgueria/"><strong>Hamburgueria / lanchonete</strong><span>Brasa Burger</span></a></li><li><a data-base="sites/restaurante/" href="sites/restaurante/"><strong>Restaurante / pizzaria</strong><span>Cantina da Praça</span></a></li><li><a data-base="sites/acai/" href="sites/acai/"><strong>Açaí / doceria</strong><span>Açaí da Vila</span></a></li><li><a data-base="sites/barbearia/" href="sites/barbearia/"><strong>Barbearia</strong><span>Barbearia Navalha</span></a></li><li><a data-base="sites/salao/" href="sites/salao/"><strong>Salão de beleza / estética</strong><span>Studio Bella</span></a></li><li><a data-base="sites/clinica/" href="sites/clinica/"><strong>Clínica</strong><span>Clínica Sorriso</span></a></li><li><a data-base="sites/varejo/" href="sites/varejo/"><strong>Loja de roupas e calçados</strong><span>Ateliê Moda</span></a></li><li><a data-base="sites/materiais/" href="sites/materiais/"><strong>Materiais de construção</strong><span>Depósito Forte</span></a></li><li><a data-base="sites/petshop/" href="sites/petshop/"><strong>Pet shop</strong><span>Pet Amigo</span></a></li><li><a data-base="sites/academia/" href="sites/academia/"><strong>Academia / estúdio</strong><span>Academia Impulso</span></a></li><li><a data-base="sites/oficina/" href="sites/oficina/"><strong>Oficina mecânica</strong><span>Auto Center Pista</span></a></li><li><a data-base="sites/imobiliaria/" href="sites/imobiliaria/"><strong>Imobiliária</strong><span>Lar Imóveis</span></a></li><li><a data-base="sites/servicos/" href="sites/servicos/"><strong>Prestador de serviços</strong><span>Volts Elétrica</span></a></li><li><a data-base="sites/generico/" href="sites/generico/"><strong>Qualquer empresa</strong><span>Sua Empresa</span></a></li></ul>
+<h2>Dashboards</h2>
+<ul><li><a data-base="dashboards/vendas/" href="dashboards/vendas/"><strong>Vendas e financeiro</strong><span>Faturamento, ticket médio e o que mais vende.</span></a></li><li><a data-base="dashboards/agenda/" href="dashboards/agenda/"><strong>Agenda e ocupação</strong><span>Agendamentos, horários vagos e faltas.</span></a></li><li><a data-base="dashboards/atendimento/" href="dashboards/atendimento/"><strong>Atendimento e funil</strong><span>Conversas no WhatsApp até o fechamento.</span></a></li><li><a data-base="dashboards/pedidos/" href="dashboards/pedidos/"><strong>Pedidos e delivery</strong><span>Pedidos por dia, horário de pico e tempo de entrega.</span></a></li><li><a data-base="dashboards/estoque/" href="dashboards/estoque/"><strong>Estoque</strong><span>O que está acabando e quanto vale o estoque.</span></a></li></ul>
+<footer>Feito pela <a style="display:inline;padding:0;border:0;background:none" href="https://integracore.online">Integracore</a>.</footer>
+</div>
+<script>
+(function(){
+  var campo=document.getElementById('nome');
+  function aplicar(){var v=campo.value.trim();document.querySelectorAll('a[data-base]').forEach(function(a){a.href=a.getAttribute('data-base')+(v?'?nome='+encodeURIComponent(v):'');});}
+  campo.addEventListener('input',aplicar);
+})();
+</script>
+</body>
+</html>

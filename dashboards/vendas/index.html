@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua Empresa | Painel de vendas de exemplo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/dash.css">
+</head>
+<body class="viz-root" data-nome-padrao="Sua Empresa">
+<div class="dash">
+<header class="cabeca">
+<div><h1 data-nome>Sua Empresa</h1><p class="qual">Painel de vendas, <span data-periodo-texto>últimos 30 dias</span></p></div>
+<div><div class="periodo" role="group" aria-label="Período"><button type="button" data-dias="7" aria-pressed="false">7 dias</button><button type="button" data-dias="30" aria-pressed="true">30 dias</button><button type="button" data-dias="90" aria-pressed="false">90 dias</button></div><p class="atualizado" id="atualizado"></p></div>
+</header>
+<section class="tiles" id="tiles" aria-label="Resumo"></section>
+<div class="grade">
+<section class="cartao inteiro"><h2 id="t-linha"></h2><p class="nota">Passe o mouse ou o dedo no gráfico para ver cada dia.</p><div class="grafico" id="linha"></div><details class="dados"><summary>Ver os números</summary><table class="tabela" id="linha-dados"></table></details></section>
+<section class="cartao metade"><h2>Vendas por categoria</h2><p class="nota">Receita no período, por categoria.</p><div class="grafico" id="barras"></div></section>
+<section class="cartao metade"><h2>Mais vendidos</h2><p class="nota">Produtos com mais unidades no período.</p><table class="tabela" id="tabela"></table></section>
+</div>
+<p class="rodape-dash">Dashboard de exemplo feito pela <a href="https://integracore.online">Integracore</a>. Os números são fictícios: no projeto real eles vêm do seu sistema, da sua planilha ou do WhatsApp e se atualizam sozinhos.</p>
+</div>
+<script>window.DASH = {
+  semente: 11,
+  serie: { titulo: 'Faturamento por dia', fmt: 'brl', base: 2400, semana: [0.55, 1, 0.95, 1, 1.08, 1.25, 1.15], ruido: 0.18, tendencia: 0.0025 },
+  tiles: [
+    { rotulo: 'Faturamento', fmt: 'brl', calc: function (c) { return { valor: c.soma, anterior: c.somaPrev }; } },
+    { rotulo: 'Pedidos', fmt: 'int', calc: function (c) { return { valor: c.soma / 58, anterior: c.somaPrev / 57 }; } },
+    { rotulo: 'Ticket médio', fmt: 'brl2', calc: function (c) { return { valor: 58.4, anterior: 56.9 }; } },
+    { rotulo: 'Clientes novos', fmt: 'int', calc: function (c) { return { valor: c.soma / 58 * 0.22, anterior: c.somaPrev / 57 * 0.2 }; } }
+  ],
+  barras: { titulo: 'Vendas por categoria', fmt: 'brl', itens: function (c) { return [['Material escolar', c.soma * 0.38], ['Escritório', c.soma * 0.22], ['Impressão', c.soma * 0.16], ['Mochilas e estojos', c.soma * 0.14], ['Presentes', c.soma * 0.10]]; } },
+  tabela: { colunas: [{ nome: 'Produto' }, { nome: 'Unidades', num: true, fmt: 'int' }, { nome: 'Receita', num: true, fmt: 'brl' }],
+    linhas: function (c) { var k = c.soma / 72000; return [['Caderno 10 matérias', 184 * k, 184 * k * 32.9], ['Impressão colorida', 1260 * k, 1260 * k * 2], ['Lápis de cor 24 cores', 96 * k, 96 * k * 26.9], ['Resma A4', 74 * k, 74 * k * 32.9], ['Mochila', 21 * k, 21 * k * 119.9]]; } }
+};
+document.getElementById('t-linha').textContent = window.DASH.serie.titulo;</script>
+<script src="../../assets/dash.js"></script>
+</body>
+</html>

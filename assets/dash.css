@@ -1,0 +1,72 @@
+/* Dashboards de exemplo da Integracore */
+.viz-root {
+  color-scheme: light;
+  --page: #F3F5F7;
+  --surface-1: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --border: #E1E5EA;
+  --series-1: #257de0;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+  --on-warning: #0b0b0b;
+  --on-critical: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #111214;
+    --surface-1: #191919;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --border: #2A2C30;
+    --series-1: #338ced;
+    --on-critical: #ffffff;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+body { background: var(--page); color: var(--text-primary); font: 400 15px/1.45 'Instrument Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.dash { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
+.cabeca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.cabeca h1 { font-size: clamp(24px, 3.4vw, 34px); line-height: 1.1; letter-spacing: -.02em; }
+.cabeca .qual { color: var(--text-secondary); margin-top: 4px; }
+.periodo { display: inline-flex; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+.periodo button { font: 600 14px/1 inherit; font-family: inherit; color: var(--text-secondary); background: none; border: 0; border-radius: 7px; padding: 9px 14px; cursor: pointer; }
+.periodo button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
+.periodo button:focus-visible, .cartao:focus-visible, svg:focus-visible { outline: 3px solid var(--series-1); outline-offset: 2px; }
+.atualizado { color: var(--text-secondary); font-size: 13px; margin-top: 6px; text-align: right; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.tile .rotulo { color: var(--text-secondary); font-size: 14px; }
+.tile .valor { font-size: 28px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.tile .delta { color: var(--text-secondary); font-size: 13px; margin-top: 2px; }
+
+.grade { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 900px) { .grade .metade { grid-column: span 1; } .grade { grid-template-columns: 1fr 1fr; } .grade .inteiro { grid-column: 1 / -1; } }
+.cartao { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px 18px 14px; min-width: 0; }
+.cartao h2 { font-size: 16px; font-weight: 600; }
+.cartao .nota { color: var(--text-secondary); font-size: 13px; margin-bottom: 10px; }
+.grafico { position: relative; }
+.grafico svg { display: block; width: 100%; overflow: visible; }
+.grafico text { fill: var(--text-secondary); font-size: 12px; font-family: inherit; }
+.grafico .rotulo-barra { fill: var(--text-primary); font-size: 13px; }
+.dica { position: absolute; pointer-events: none; background: var(--text-primary); color: var(--surface-1); font-size: 13px; padding: 6px 9px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); opacity: 0; }
+.dica.on { opacity: 1; }
+details.dados { margin-top: 8px; font-size: 13px; color: var(--text-secondary); }
+details.dados summary { cursor: pointer; }
+details.dados table { margin-top: 8px; }
+
+table.tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabela th { text-align: left; font-weight: 600; color: var(--text-secondary); font-size: 13px; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--grid); }
+.tabela td { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--grid); }
+.tabela th.num, .tabela td.num { text-align: right; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 3px 9px 3px 7px; border-radius: 999px; }
+.status svg { width: 14px; height: 14px; }
+.status.alerta { background: var(--warning); color: var(--on-warning); }
+.status.critico { background: var(--critical); color: var(--on-critical); }
+.rodape-dash { color: var(--text-secondary); font-size: 13px; margin-top: 20px; }
+.rodape-dash a { color: inherit; }

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia Impulso | site de exemplo</title>
+<meta name="description" content="Site de exemplo para academia / estúdio, feito pela Integracore.">
+<meta name="theme-color" content="#EEF0F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>:root{--bg:#EEF0F3;--ink:#0E1A2B;--muted:#465264;--accent:#C93A14;--accent-ink:#FFFFFF;--surface:#FFFFFF;--line:#D5DAE1;--font-d:'Saira Condensed',system-ui,sans-serif;--font-b:'Saira',system-ui,sans-serif;--peso-d:800;--track-d:0;--h1-max:150px;--r-btn:4px;}
+.hero h1{font-style:italic;}
+.hero::after{content:'';position:absolute;right:-40px;top:0;bottom:0;width:220px;background:repeating-linear-gradient(105deg,transparent 0 22px,#C93A14 22px 30px);opacity:.18;}
+@media (max-width:700px){.hero::after{width:90px;}}</style>
+</head>
+<body data-nome-padrao="Academia Impulso">
+<header class="topo wrap"><span class="marca" data-nome>Academia Impulso</span><a class="btn btn-sm" href="#contato" data-acao="No site de verdade, este botão abre o WhatsApp da {nome} pra marcar a aula experimental.">Agendar aula grátis</a></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1 data-nome>Academia Impulso</h1>
+<p class="lead">Musculação, pilates e funcional. A primeira aula é por nossa conta.</p>
+
+<div class="acoes"><a class="btn" href="#contato" data-acao="No site de verdade, este botão abre o WhatsApp da {nome} pra marcar a aula experimental."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Agendar aula grátis</a><a class="btn btn-linha" href="#precos">Ver preços</a></div>
+</div></section>
+<section class="secao" id="precos"><div class="wrap"><h2>Serviços e preços</h2><p class="sub">Escolha o serviço e marque o horário pelo WhatsApp.</p><ul class="itens"><li class="item"><span class="nome">Musculação, mensal</span><span class="preco">R$ 99,90</span><span class="desc">Livre todos os dias</span></li><li class="item"><span class="nome">Musculação, trimestral</span><span class="preco">R$ 269,70</span><span class="desc">R$ 89,90 por mês</span></li><li class="item"><span class="nome">Musculação, anual</span><span class="preco">R$ 89,90</span><span class="desc">Por mês</span></li><li class="item"><span class="nome">Pilates</span><span class="preco">R$ 260</span><span class="desc">2 vezes por semana, por mês</span></li><li class="item"><span class="nome">Funcional</span><span class="preco">R$ 130</span><span class="desc">Por mês</span></li><li class="item"><span class="nome">Aula experimental</span><span class="preco">grátis</span><span class="desc">Qualquer modalidade</span></li></ul></div></section><section class="secao" id="equipe"><div class="wrap"><h2>Quem atende</h2><ul class="equipe"><li class="pessoa"><div class="nome">Thiago</div><div class="faz">Musculação</div></li><li class="pessoa"><div class="nome">Paula</div><div class="faz">Pilates</div></li><li class="pessoa"><div class="nome">Renan</div><div class="faz">Funcional</div></li></ul></div></section>
+<section class="secao" id="contato"><div class="wrap"><h2>Onde e quando</h2><dl class="info"><div><dt>Endereço</dt><dd>Rua Esportiva, 400
+Estacionamento próprio</dd></div><div><dt>Horário</dt><dd>Seg a sex, 5h30 às 23h
+Sáb, 8h às 14h
+Dom, 8h às 12h</dd></div><div><dt>Matrícula</dt><dd>Grátis neste mês</dd></div></dl></div></section>
+</main>
+<footer class="rodape wrap"><p>Site de exemplo feito pela <a href="https://integracore.online">Integracore</a> para mostrar como ficaria o site da <span data-nome>Academia Impulso</span>. Preços, endereço e equipe são ilustrativos.</p></footer>
+<a class="btn whats-fixo" href="#contato" data-acao="No site de verdade, este botão abre o WhatsApp da {nome} pra marcar a aula experimental."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Agendar aula grátis</a>
+<div class="aviso" role="status" aria-live="polite"></div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
